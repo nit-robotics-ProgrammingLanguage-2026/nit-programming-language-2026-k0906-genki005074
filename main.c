@@ -5,7 +5,10 @@ int find(char str[]);
 int main(void)
 {
     char str[100];
-    scanf("%s", str);
+    if (scanf("%99s", str) != 1)
+    {
+        return 0;
+    }
     printf("%d", find(str));
     return 0;
 }
@@ -23,7 +26,7 @@ int find(char str[])
             break;
         case 1:
             if (str[i] == 'b') status = 2;
-            else status = 0; // BUG: if str[i]=='a', resets to 0 instead of staying at 1! (e.g. "aabc")
+            else if (str[i] != 'a') status = 0;
             break;
         case 2:
             if (str[i] == 'c') return i - 1;
